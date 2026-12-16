@@ -42,6 +42,18 @@ button{font:inherit;cursor:pointer}
 #msg{margin-top:12px;font-size:.92rem;min-height:1.4em}
 #msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
 .note{margin-top:18px;font-size:.8rem;color:var(--muted)}
+.limit{margin:10px 2px 0;font-size:.82rem;color:var(--muted)}
+.finfo{display:none;align-items:center;gap:10px;margin-top:10px;font-size:.9rem}
+.finfo.show{display:flex}
+.finfo span{flex:1;min-width:0;word-break:break-all}
+.finfo button{border:1px solid var(--line);background:var(--bg);color:var(--err);border-radius:8px;padding:6px 12px;flex:none}
+.hint{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+.clearpw{margin-left:auto;border:0;background:none;color:var(--accent);font-size:.85rem;padding:4px 0}
+.go:disabled{background:var(--bg);color:var(--muted);border:1px solid var(--line);opacity:1}
+footer{margin-top:20px;text-align:center;font-size:.78rem;color:var(--muted)}
+@media (max-width:430px){main{padding:16px 12px 40px}.card{padding:14px}.drop{padding:22px 10px}}
+@media (min-width:600px) and (orientation:portrait){main{max-width:640px;padding:32px 24px 56px}.card{padding:24px}}
+@media (min-width:700px) and (orientation:landscape){main{max-width:820px;padding:20px 24px 40px}.btns{flex-direction:row}.btns .go{flex:1}}
 </style>
 </head>
 <body>
@@ -50,16 +62,19 @@ button{font:inherit;cursor:pointer}
 <p class="sub">輸入密碼即可移除保護，只在本地處理，不會上傳。</p>
 <div class="card">
 <label class="drop" id="drop" for="file"><b id="fname">點擊選擇或拖曳 PDF 到這裡</b><span id="fsize"></span></label>
+<p class="limit">解鎖方式是把每一頁轉成圖片重新組裝：版面保留，但文字將不可選取、不可搜尋，連結與書籤會消失，檔案也可能變大。</p>
+<div class="finfo" id="finfo"><span id="finfotext"></span><button type="button" id="remove">移除</button></div>
 <input type="file" id="file" accept="application/pdf,.pdf">
-<label class="f" for="pw">密碼</label>
-<div class="pw"><input type="password" id="pw" autocomplete="off" placeholder="輸入 PDF 密碼"><button class="eye" id="eye" type="button" aria-label="顯示密碼">顯示</button></div>
-<label class="rem"><input type="checkbox" id="rem">記住密碼（只存在這支手機，不會上傳）</label>
-<div class="btns"><button class="go" data-m="photo" disabled>存成照片</button><button class="go sec" data-m="preview" disabled>預覽</button><button class="go sec" data-m="download" disabled>下載</button></div>
+<label class="f" for="pw">密碼（選填，沒有開啟密碼可留空）</label>
+<div class="pw"><input type="password" id="pw" autocomplete="off" placeholder="沒有開啟密碼就留空"><button class="eye" id="eye" type="button" aria-label="顯示密碼">顯示</button></div>
+<div class="rem"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="rem">記住密碼（只存在這台裝置，不會上傳）</label><button type="button" class="clearpw" id="clearpw" style="display:none">清除已記住密碼</button></div>
+<div class="btns"><button class="go" data-m="photo" disabled>存成照片（逐頁圖片）</button><button class="go sec" data-m="preview" disabled>預覽</button><button class="go sec" data-m="download" disabled>下載 PDF</button></div>
+<div class="hint" id="hint">請先選擇 PDF</div>
 <div class="bar" id="bar"><i id="fill"></i></div>
 <div id="msg"></div>
 <button class="go" id="share" style="display:none">點此儲存／分享</button>
 </div>
-<p class="note">解鎖後的 PDF 將以圖片重新建立，保留原有版面與內容。</p>
+<footer>PDF 解鎖 v1.0.1</footer>
 </main>
 <div id="pvbox" hidden><button class="go" id="pvclose">關閉預覽</button><div id="pvimgs"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -76,16 +91,20 @@ const msg=(t,c='')=>{$('msg').textContent=t;$('msg').className=c};
 function setFile(f){
   if(!f)return;
   if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){msg('請選擇 PDF 檔案','err');return}
-  file=f;$('fname').textContent=f.name;$('fsize').textContent=(f.size/1048576).toFixed(2)+' MB';setBtns(false);msg('');
+  file=f;$('fname').textContent=f.name;$('fsize').textContent=(f.size/1048576).toFixed(2)+' MB';
+  $('finfotext').textContent=f.name+'（'+(f.size/1048576).toFixed(2)+' MB）';
+  $('finfo').classList.add('show');$('hint').style.display='none';setBtns(false);msg('');
 }
 $('file').addEventListener('change',e=>setFile(e.target.files[0]));
+$('remove').addEventListener('click',()=>{file=null;$('file').value='';$('fname').textContent='點擊選擇或拖曳 PDF 到這裡';$('fsize').textContent='';$('finfo').classList.remove('show');$('hint').style.display='';setBtns(true);msg('')});
 const drop=$('drop');
 ['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 $('eye').addEventListener('click',()=>{const p=$('pw'),s=p.type==='password';p.type=s?'text':'password';$('eye').textContent=s?'隱藏':'顯示'});
-try{const p=localStorage.getItem('pdfpw');if(p!==null){$('pw').value=p;$('rem').checked=true}}catch(e){}
-$('rem').addEventListener('change',()=>{try{if(!$('rem').checked)localStorage.removeItem('pdfpw')}catch(e){}});
+try{const p=localStorage.getItem('pdfpw');if(p!==null){$('pw').value=p;$('rem').checked=true;$('clearpw').style.display=''}}catch(e){}
+$('clearpw').addEventListener('click',()=>{try{localStorage.removeItem('pdfpw')}catch(e){}$('pw').value='';$('rem').checked=false;$('clearpw').style.display='none';msg('已清除記住的密碼','ok')});
+$('rem').addEventListener('change',()=>{try{if(!$('rem').checked){localStorage.removeItem('pdfpw');$('clearpw').style.display='none'}}catch(e){}});
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter'&&file)run('download')});
 btns.forEach(b=>b.addEventListener('click',()=>run(b.dataset.m)));
 $('pvclose').addEventListener('click',()=>{$('pvbox').hidden=true;$('pvimgs').innerHTML=''});
@@ -124,12 +143,12 @@ async function run(mode){
       pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf),password:$('pw').value}).promise;
     }catch(e){
       if(e&&e.name==='PasswordException'){
-        msg(e.code===2?'密碼錯誤，請再試一次':'此檔案需要密碼','err');
+        msg(e.code===2?'密碼錯誤，請檢查後再試一次':'此檔案需要密碼，請輸入密碼','err');$('pw').focus();$('pw').select();
         return;
       }
       throw e;
     }
-    try{if($('rem').checked)localStorage.setItem('pdfpw',$('pw').value)}catch(e){}
+    try{if($('rem').checked){localStorage.setItem('pdfpw',$('pw').value);$('clearpw').style.display=''}}catch(e){}
     const out=mode==='download'?await PDFLib.PDFDocument.create():null;
     const imgs=[];
     for(let i=1;i<=pdf.numPages;i++){
