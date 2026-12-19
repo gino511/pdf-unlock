@@ -14,7 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#14171d;--card:#1e222b;--text:#e8ebf2;--muted:#98a0b3;--line:#333947;--accent:#5b8cff;--accent-t:#0b1020;--err:#ff7b7b;--ok:#5fd18d}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
-main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
+main{max-width:520px;margin:0 auto;padding:24px calc(16px + env(safe-area-inset-right,0px)) 48px calc(16px + env(safe-area-inset-left,0px))}
 h1{font-size:1.4rem;margin:8px 0 4px}
 p.sub{margin:0 0 20px;color:var(--muted);font-size:.92rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 .btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}.btns .go{margin-top:0}
 .go.sec{background:var(--bg);color:var(--text);border:1px solid var(--line)}
 .rem{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.88rem;color:var(--muted)}
-#pvbox{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#pvbox{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 12px) calc(12px + env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) calc(12px + env(safe-area-inset-left,0px))}
 #pvbox[hidden]{display:none}
 #pvclose{position:sticky;top:0;margin:0 0 12px;z-index:2}
 #pvimgs img{display:block;width:100%;max-width:800px;margin:0 auto 12px;border:1px solid var(--line);background:#fff}
@@ -51,9 +51,9 @@ button{font:inherit;cursor:pointer}
 .clearpw{margin-left:auto;border:0;background:none;color:var(--accent);font-size:.85rem;padding:4px 0}
 .go:disabled{background:var(--bg);color:var(--muted);border:1px solid var(--line);opacity:1}
 footer{margin-top:20px;text-align:center;font-size:.78rem;color:var(--muted)}
-@media (max-width:430px){main{padding:16px 12px 40px}.card{padding:14px}.drop{padding:22px 10px}}
-@media (min-width:600px) and (orientation:portrait){main{max-width:640px;padding:32px 24px 56px}.card{padding:24px}}
-@media (min-width:700px) and (orientation:landscape){main{max-width:820px;padding:20px 24px 40px}.btns{flex-direction:row}.btns .go{flex:1}}
+@media (max-width:430px){main{padding:16px calc(12px + env(safe-area-inset-right,0px)) 40px calc(12px + env(safe-area-inset-left,0px))}.card{padding:14px}.drop{padding:22px 10px}}
+@media (min-width:600px) and (orientation:portrait){main{max-width:640px;padding:32px calc(24px + env(safe-area-inset-right,0px)) 56px calc(24px + env(safe-area-inset-left,0px))}.card{padding:24px}}
+@media (min-width:700px) and (orientation:landscape){main{max-width:820px;padding:20px calc(24px + env(safe-area-inset-right,0px)) 40px calc(24px + env(safe-area-inset-left,0px))}.btns{flex-direction:row}.btns .go{flex:1}}
 </style>
 </head>
 <body>
@@ -74,7 +74,7 @@ footer{margin-top:20px;text-align:center;font-size:.78rem;color:var(--muted)}
 <div id="msg"></div>
 <button class="go" id="share" style="display:none">點此儲存／分享</button>
 </div>
-<footer>PDF 解鎖 v1.0.1</footer>
+<footer>PDF 解鎖 v1.0.2</footer>
 </main>
 <div id="pvbox" hidden><button class="go" id="pvclose">關閉預覽</button><div id="pvimgs"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
