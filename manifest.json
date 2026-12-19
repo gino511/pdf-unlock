@@ -3,17 +3,17 @@
   "short_name": "PDF 解鎖",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f6f0e2",
-  "theme_color": "#f6f7f9",
+  "background_color": "#f7ecd2",
+  "theme_color": "#f7ecd2",
   "icons": [
     {
-      "src": "icon512-v107.png?v=1.0.7",
+      "src": "icon512-v108.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon180-v107.png?v=1.0.7",
+      "src": "icon180-v108.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
