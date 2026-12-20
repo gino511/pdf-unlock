@@ -1,4 +1,4 @@
-const C="pdf-unlock-v1.0.19";
+const C="pdf-unlock-v1.0.20";
 const FILES=["./","./index.html","./manifest.webmanifest","./icon180-v1019.png","./icon192-v1019.png","./icon512-v1019.png","./pdf.min.js","./pdf.worker.min.js","./pdf-lib.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>e.waitUntil(
