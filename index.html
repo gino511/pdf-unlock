@@ -65,13 +65,13 @@ footer{margin-top:20px;text-align:center;font-size:.78rem;color:var(--muted)}
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.themebtn{min-height:36px;border:1px solid rgba(255,255,255,.55);background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--text);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;flex:none;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:0 6px 20px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.18)}
+.themebtn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;border:1px solid rgba(255,255,255,.55);background:color-mix(in srgb,var(--card) 45%,transparent);color:var(--text);border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:600;-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.2)}
 .themebtn:active{transform:scale(.96)}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><h1>PDF 解鎖</h1><button type="button" class="themebtn" id="theme" aria-label="切換外觀">外觀：自動</button></div>
+<div class="top"><h1>PDF 解鎖</h1></div>
 <p class="sub">輸入密碼即可移除保護，只在本地處理，不會上傳。</p>
 <div class="card">
 <label class="drop" id="drop" for="file"><b id="fname">點擊選擇或拖曳 PDF 到這裡</b><span id="fsize"></span></label>
@@ -87,7 +87,7 @@ footer{margin-top:20px;text-align:center;font-size:.78rem;color:var(--muted)}
 <div id="msg"></div>
 <button class="go" id="share" style="display:none">點此儲存／分享</button>
 </div>
-<footer>PDF 解鎖 v1.0.12</footer>
+<footer>PDF 解鎖 v1.0.13</footer>
 </main>
 <div id="pvbox" hidden><button class="go" id="pvclose">關閉預覽</button><div id="pvimgs"></div></div>
 <script src="pdf.min.js"></script>
@@ -237,5 +237,5 @@ if("serviceWorker" in navigator){
   });
 }
 </script>
-</body>
+<button type="button" class="themebtn" id="theme" aria-label="切換外觀">外觀：自動</button></body>
 </html>
