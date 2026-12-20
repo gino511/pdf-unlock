@@ -1,5 +1,5 @@
-const C="pdf-unlock-v1.0.18";
-const FILES=["./","./index.html","./manifest.webmanifest","./icon180-v1018.png","./icon192-v1018.png","./icon512-v1018.png","./pdf.min.js","./pdf.worker.min.js","./pdf-lib.min.js"];
+const C="pdf-unlock-v1.0.19";
+const FILES=["./","./index.html","./manifest.webmanifest","./icon180-v1019.png","./icon192-v1019.png","./icon512-v1019.png","./pdf.min.js","./pdf.worker.min.js","./pdf-lib.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>e.waitUntil(
   caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())
