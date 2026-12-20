@@ -1,0 +1,29 @@
+{
+  "name": "PDF 解鎖",
+  "short_name": "PDF 解鎖",
+  "start_url": "/pdf-unlock/",
+  "scope": "/pdf-unlock/",
+  "display": "standalone",
+  "background_color": "#14171d",
+  "theme_color": "#14171d",
+  "icons": [
+    {
+      "src": "icon192-dark-v1016.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon512-dark-v1016.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon180-dark-v1016.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
